@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Kites</title>
+<meta name="claude:search" content="A clean link-in-bio style donation page for Little Kites, a traveller's project helping children facing hardship, currently in Bali, in five languages. A profile photo, name and short bio sit at the top, followed by stacked cards to donate by card through PayPal, reach out on Instagram, read who is helped, browse activity photos and videos, and see the promise. Ivory and rose-brown, like a creator's link page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdfaf2,#1e1a16);--card:light-dark(#fffdf8,#29241f);--ink:light-dark(#3b302a,#f4ede2);--soft:light-dark(#7a6c62,#c8bcae);--line:light-dark(#eee5d6,#3a332c);--accent:light-dark(#93704f,#d9b896);--on:light-dark(#fff,#1e1a16);--tint:light-dark(#f4eadc,#352e27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.25}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html[lang=ko] body{word-break:keep-all}
+.col{max-width:520px;margin:0 auto;padding:28px 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.btn,.copyall{position:relative;overflow:hidden;isolation:isolate}
+.btn::after,.copyall::after{content:"";position:absolute;inset:0;z-index:-0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%);animation:shine 3.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.btn.ghost::after{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%)}
+@keyframes shine{0%,50%{transform:translateX(-130%)}80%,100%{transform:translateX(130%)}}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(214,175,120,.18) 50%,transparent 60%);background-size:260% 100%;background-position:150% 0;opacity:0}
+.card{position:relative}
+.card.in::before{animation:sweep 1.3s ease-out .15s 1}
+@keyframes sweep{0%{opacity:1;background-position:150% 0}100%{opacity:1;background-position:-60% 0}}
+html.js .card{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+html.js .card.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.btn::after,.copyall::after,.card::before{animation:none!important;display:none}html.js .card{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="col">
+
+<style>
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:-28px -16px 22px;padding:12px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.langs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.aboutbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:99px;background:var(--tint);color:var(--accent);font-weight:800;font-size:13px;text-decoration:none}
+.langs button{font:inherit;font-size:13px;font-weight:700;min-height:36px;min-width:44px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--soft);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.prof{text-align:center;margin-bottom:24px}
+.avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.prof h1{font-size:26px;font-weight:800}
+.tag{font-weight:700;color:var(--accent);margin:4px 0 10px;font-size:15px}
+.bio{color:var(--soft);font-size:15px;margin:0 auto;max-width:30em}
+.social{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.social svg{width:20px;height:20px}
+</style>
+<div class="bar"><div class="langs" role="group" aria-label="Language" id="langs"></div><a class="aboutbtn" href="#about" data-t="about_h">About me</a></div>
+<header class="prof">
+  <img class="avatar" src="img/avatar.jpg" alt="Ella, founder of Little Kites" width="400" height="400">
+  <h1>Little Kites</h1>
+  <p class="tag" data-t="hero_title">Brighter days for children along the way</p>
+  <p class="bio" data-t="hero_sub">Wherever my journey takes me, I spend time with children facing hard times and help them learn, play and grow in a better environment. Right now, that's in Bali.</p>
+  <nav class="social" aria-label="Contact">
+    <a href="https://www.instagram.com/moretravel.ella/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    <a href="mailto:elalovesu0325@gmail.com" aria-label="Email elalovesu0325@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+  </nav>
+</header>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:14px;align-items:center}
+.thumb{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none}
+.card h2{font-size:17px;font-weight:800}
+.card p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:14px;border-radius:14px;background:var(--accent);color:var(--on);font-weight:800;font-size:15px;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--tint);color:var(--accent)}
+.sec{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--soft);margin:26px 4px 10px}
+</style>
+<style>
+#give{position:relative;overflow:visible}
+.kitefly.re{animation:none}
+.kitefly{position:absolute;right:18px;top:-74px;width:44px;height:73px;pointer-events:none;transform-origin:30% 100%;animation:launch 3.6s ease-out both,sway 4.5s ease-in-out 3.6s infinite}
+.kitefly .kbody{transform-box:fill-box;transform-origin:50% 0;animation:tilt 3s ease-in-out infinite}
+@keyframes launch{0%{transform:translate(-340px,70px) scale(.45) rotate(-18deg);opacity:0}8%{opacity:1}35%{transform:translate(-240px,10px) scale(.65) rotate(-6deg)}60%{transform:translate(-130px,-28px) scale(.85) rotate(8deg)}82%{transform:translate(-40px,-14px) scale(.97) rotate(-4deg)}100%{transform:translate(0,0) scale(1) rotate(0)}}
+@keyframes sway{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-10px,-5px) rotate(-6deg)}}
+@keyframes tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.kitefly,.kitefly .kbody{animation:none!important}}
+.runners{position:absolute;left:0;right:0;bottom:100%;height:36px;pointer-events:none}
+.kid{position:absolute;bottom:-1px;width:22px;height:36px;animation:run 3.4s ease-in-out .3s both}
+.kid.k1{right:48px}
+.kid.k2{right:80px;animation-delay:.55s}
+.kid .bob{transform-box:view-box;animation:bob .2s ease-in-out .3s 17 alternate}
+.kid.k2 .bob{animation:bob .2s ease-in-out .55s 17 alternate,hop .4s ease-out 4s 2}
+.kid .leg,.kid .arm{transform-box:fill-box;transform-origin:50% 0}
+.kid .leg.a,.kid .arm.b{animation:stepa .425s linear .3s 8}
+.kid .leg.b,.kid .arm.a{animation:stepb .425s linear .3s 8}
+.kid.k2 .leg,.kid.k2 .arm{animation-delay:.55s}
+.kid.k1 .arm.up{animation:none}
+@keyframes run{0%{transform:translateX(-270px);opacity:0}10%{opacity:1}100%{transform:translateX(0);opacity:1}}
+@keyframes bob{to{transform:translateY(-1.5px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-7px)}}
+@keyframes stepa{0%,100%{transform:rotate(0)}25%{transform:rotate(30deg)}75%{transform:rotate(-30deg)}}
+@keyframes stepb{0%,100%{transform:rotate(0)}25%{transform:rotate(-30deg)}75%{transform:rotate(30deg)}}
+.runners.re *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.runners *{animation:none!important}}
+</style>
+<section class="card" id="give">
+  <div class="runners" aria-hidden="true">
+    <svg class="kid k2" viewBox="0 0 22 36"><g class="bob">
+      <path class="leg a" d="M10 24 L10 33" stroke="#7a5a44" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="leg b" d="M12 24 L12 33" stroke="#7a5a44" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="arm b" d="M9 13 L7 20" stroke="#a0704f" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M7 12 Q11 10 15 12 L16 25 L6 25Z" fill="#8cc0a8"/>
+      <path class="arm a" d="M13 13 L15 20" stroke="#a0704f" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="11" cy="7" r="4.3" fill="#a0704f"/>
+      <path d="M6.6 6.6 Q7.5 2 11.5 2.4 Q15.6 2.8 15.4 6.2 Q12.5 4.6 9.5 5.6Z" fill="#3b302a"/>
+    </g></svg>
+    <svg class="kid k1" viewBox="0 0 22 36"><g class="bob">
+      <path class="leg a" d="M10 24 L10 33" stroke="#7a5a44" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="leg b" d="M12 24 L12 33" stroke="#7a5a44" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="arm b" d="M9 13 L7 20" stroke="#a0704f" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M7 12 Q11 10 15 12 L16 25 L6 25Z" fill="#ef8a7f"/>
+      <path class="arm up" d="M13 13 L19 5" stroke="#a0704f" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="11" cy="7" r="4.3" fill="#a0704f"/>
+      <path d="M6.6 6.6 Q7.5 2 11.5 2.4 Q15.6 2.8 15.4 6.2 Q12.5 4.6 9.5 5.6Z" fill="#3b302a"/>
+    </g></svg>
+  </div>
+  <svg class="kitefly" viewBox="0 0 90 150" aria-hidden="true">
+    <path class="kstring" d="M44 64 C42 80 34 90 20 99" fill="none" stroke="#d9c6ae" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <g class="kbody">
+      <path d="M44 2 L72 32 L44 64 L16 32Z" fill="#ffd166"/>
+      <path d="M44 2 L72 32 L44 32Z" fill="#ef8a7f"/>
+      <path d="M44 32 L16 32 L44 64Z" fill="#ef8a7f"/>
+      <path d="M44 2V64M16 32H72" stroke="#fff" stroke-width="1.6"/>
+      <path class="ktail" d="M44 64 C38 74 50 80 44 90 C38 100 50 106 44 116" fill="none" stroke="#93704f" stroke-width="1.4"/>
+      <path d="M40 76l4 4 4-4-4-1zM40 98l4 4 4-4-4-1z" fill="#93704f"/>
+    </g>
+  </svg>
+  <div class="row"><img class="thumb" src="img/hero.jpg" alt="" width="1200" height="1600"><div><h2 data-t="cta">Support the children</h2><p data-t="give_p" style="white-space:pre-line">You can donate by PayPal, Apple Pay, or credit or debit card.
+Any amount helps keep the activities going.</p></div></div>
+  <a class="btn" id="cardBtn" href="https://www.paypal.com/ncp/payment/TLRM4XGLW8ZT2" data-t="card_btn">Donate now</a>
+</section>
+<section class="card">
+  <div class="row"><img class="thumb" src="img/paint.jpg" alt="" width="359" height="359"><div><h2 data-t="other_h">Other ways to give</h2><p data-t="other_p">Send me a DM on Instagram.</p></div></div>
+  <details class="wire">
+    <summary data-t="wire_sum">International bank transfer (SWIFT)</summary>
+    <dl id="wire"></dl>
+    <button type="button" class="copyall" id="copyAll" data-t="copy_all">Copy all</button>
+    <p class="wnote" data-t="wire_note">Bank fees may apply.</p>
+  </details>
+  <a class="btn ghost" href="https://www.instagram.com/moretravel.ella/" data-t="other_btn">DM @moretravel.ella</a>
+</section>
+
+
+
+
+<style>
+.wire{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.wire summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:800;font-size:14px;color:var(--accent);list-style:none}
+.wire summary::-webkit-details-marker{display:none}
+.wire summary::after{content:"+";margin-left:auto;font-size:20px;font-weight:600}
+.wire[open] summary::after{content:"–"}
+.wire dl{margin:0;display:grid;gap:0}
+.wire dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.wire dt{font-size:12px;color:var(--soft);grid-column:1}
+.wire dd{margin:0;font-weight:700;font-size:14px;grid-column:1;overflow-wrap:anywhere}
+.wire .cp{grid-column:2;grid-row:1/span 2;font:inherit;font-size:12px;font-weight:800;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--tint);color:var(--accent);cursor:pointer}
+.copyall{width:100%;min-height:44px;margin-top:6px;font:inherit;font-weight:800;font-size:14px;border-radius:12px;border:0;background:var(--accent);color:var(--on);cursor:pointer}
+.wnote{font-size:12px!important;margin:10px 0 14px!important}
+</style>
+<style>
+.wide{width:100%;height:auto;border-radius:14px;display:block;margin-bottom:12px}
+.map{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;font-size:13px}
+.map span{background:var(--tint);color:var(--accent);border-radius:99px;padding:6px 12px}
+.map i{flex:1;min-width:16px;border-top:2px dashed var(--line)}
+.quote{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.quote b{display:block;font-size:13px;color:var(--accent);margin-top:6px}
+</style>
+<section class="card" id="story">
+  <img class="wide" src="img/cake.jpg" alt="Ella sharing a cake with children and a mother" width="1100" height="958">
+  <h2 data-t="story_h">Who we help</h2>
+  <p data-t="story_p1">Children I meet on the road whose families are struggling.</p>
+  <div class="map" aria-hidden="true"><span>NTT</span><i></i><span>Bali</span><i></i><span data-t="next">Next stop</span></div>
+</section>
+
+<style>
+.gal{columns:2;column-gap:8px;margin-top:12px}
+.gal img{width:100%;height:auto;border-radius:12px;display:block;margin:0 0 8px;break-inside:avoid}
+.vg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.vg figure{margin:0}
+.vg video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block;background:var(--tint)}
+.vg figcaption{font-size:12px;font-weight:700;margin-top:6px;line-height:1.35}
+</style>
+<section class="card" id="help">
+  <h2 data-t="act_h">Follow their days</h2>
+  <p data-t="act_p">I share every activity on Instagram.</p>
+  <div class="gal" id="gal"><img src="img/door.jpg" alt="Ella and three children in front of a blue door" width="825" height="1100"><img src="img/hero.jpg" alt="Children standing together in a field at sunset in Bali" width="1200" height="1600"><img src="img/alley.jpg" alt="Ella sitting with three boys in a lane" width="825" height="1100"><img src="img/boys.jpg" alt="Five boys posing in front of a gate" width="825" height="1100"></div>
+  <a class="btn ghost" href="https://www.instagram.com/moretravel.ella/" data-t="act_btn">See our activities</a>
+</section>
+<style>.thumb.round{width:56px;height:56px;border-radius:50%}.aboutp{white-space:pre-line;margin-top:12px!important;font-size:15px!important;line-height:1.75;color:var(--ink)!important}.sign{display:block;font-size:13px;color:var(--accent);margin-top:10px}html{scroll-padding-top:70px}</style>
+<section class="card about" id="about">
+  <div class="row"><img class="thumb round" src="img/avatar.jpg" alt="" width="400" height="400"><h2 data-t="about_h">About me</h2></div>
+  <p class="aboutp" data-t="about_p">Hi, I'm Ella.</p>
+  <b class="sign">— Ella, @moretravel.ella</b>
+</section>
+<section class="card" id="videos">
+  <h2 data-t="vid_h">Activity videos</h2>
+  <div class="vg">
+<figure><video src="img/facepaint.mp4" poster="img/facepaint.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption data-t="vid_2">Face painting</figcaption></figure>
+<figure><video src="img/clay.mp4" poster="img/clay.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption data-t="vid_5">Learning colors in English with clay</figcaption></figure>
+<figure><video src="img/foam.mp4" poster="img/foam.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption data-t="vid_3">Making rainbow foam</figcaption></figure>
+<figure><video src="img/nature.mp4" poster="img/nature.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption data-t="vid_4">Exploring nature</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.promise ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.promise li{display:flex;gap:10px;font-size:14px;color:var(--soft)}
+.promise li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--accent)}
+footer{text-align:center;font-size:13px;color:var(--soft);margin-top:28px}
+footer a{color:var(--soft)}
+</style>
+<section class="card promise">
+  <h2 data-t="promise_h">Our promise</h2>
+  <ul id="promises"></ul>
+</section>
+<footer><b>Little Kites</b> · <span data-t="footer">Made with love on the road.</span><br><a href="mailto:elalovesu0325@gmail.com">elalovesu0325@gmail.com</a></footer>
+
+</div>
+<script>
+{
+const T={
+en:{name:"EN",vid_h:"Activity videos",vid_2:"Face painting",vid_3:"Making rainbow foam",vid_4:"Exploring nature",vid_5:"Learning colors in English with clay",mail_q:"Questions? Email me",other_h:"Other ways to give",other_p:"You can send a bank transfer from anywhere in the world, or send me a DM on Instagram.",other_btn:"DM @moretravel.ella",about_h:"About me",about_p:"Hi, I'm Ella.\n\nWhen I was a child, I also spent time on the streets, asking strangers for money. I often think that without the kindness of the people around me, I could never have grown up as happy as I am today.\n\nThere were days I had to wait outside for my parents for hours, and days I couldn't get the education other children had. That's why, instead of long empty hours, I wanted to give these children small moments of happiness, again and again.\n\nNow I want to pass that kindness on. I'm a traveler from Korea, and wherever I go, I spend time with the children I meet.\n\nLittle Kites began with a simple wish: to be a small breeze that helps these children fly a little higher, like kites.",wire_sum:"International bank transfer (SWIFT)",wire_bank:"Bank name",wire_acc:"Account number",wire_name:"Account holder",wire_addr:"Bank address",wire_country:"Country",copy_all:"Copy all",wire_note:"Bank fees may apply. After sending, please DM me so I can say thank you!",nav_story:"Story",nav_help:"Activities",nav_give:"Give",
+hero_title:"Brighter days for children along the way",
+hero_sub:"Wherever my journey takes me, I spend time with children facing hard times and help them learn, play and grow in a better environment. Right now, that's in Bali.",
+cta:"Support the children",story_h:"Who we help",
+story_p1:"Children I meet on the road whose families are struggling. Here in Bali, most of the families I help come from East Nusa Tenggara (NTT). They moved to find work, and starting over leaves little for the things every child needs.",
+story_p2:"I'm Ella. I travel, and everywhere I go I want to give children more: better surroundings, new activities and people who believe in them. Join the journey with me.",
+next:"Next stop",
+act_h:"Follow their days",act_p:"Instead of a fixed budget, I share every activity on Instagram: lessons, art, games and days out. You can see exactly what your support makes possible.",act_btn:"See our activities",
+give_h:"How to give",give_p:"You can donate by PayPal, Apple Pay, or credit or debit card.\nAny amount helps keep the activities going.",
+card_h:"Card",card_btn:"Donate now",bank_h:"Bank transfer",bank_name:"Bank",bank_holder:"Account name",bank_no:"Account number",copy:"Copy",copied:"Copied",tbd:"to be added",
+promise_h:"Our promise",promises:["Every activity is shared on Instagram.","Photos are shared with families' permission, and we never share children's full names or where they live.","Your support goes to the children's activities and everyday needs."],
+footer:"Made with love on the road."},
+id:{name:"ID",vid_h:"Video kegiatan",vid_2:"Melukis wajah",vid_3:"Membuat busa pelangi",vid_4:"Menjelajah alam",vid_5:"Belajar warna dalam bahasa Inggris dengan tanah liat",mail_q:"Ada pertanyaan? Kirim email",other_h:"Cara lain untuk berdonasi",other_p:"Anda bisa mengirim transfer bank dari mana saja di dunia, atau kirim DM ke Instagram saya.",other_btn:"DM @moretravel.ella",about_h:"Tentang saya",about_p:"Halo, saya Ella.\n\nWaktu kecil, saya juga pernah hidup di jalan dan meminta-minta uang. Saya sering berpikir, tanpa kebaikan orang-orang di sekitar saya, saya tidak akan bisa tumbuh seceria sekarang.\n\nAda hari-hari ketika saya harus menunggu orang tua di luar selama berjam-jam, dan hari-hari ketika saya tidak bisa mendapatkan pendidikan seperti anak-anak lain. Karena itu, daripada membiarkan mereka melewati waktu panjang yang kosong, saya ingin memberikan kebahagiaan kecil kepada anak-anak ini, sesering mungkin.\n\nSekarang saya ingin meneruskan kebaikan itu. Saya seorang pelancong dari Korea, dan ke mana pun saya pergi, saya menghabiskan waktu bersama anak-anak yang saya temui.\n\nLittle Kites berawal dari harapan sederhana: menjadi angin kecil yang membantu anak-anak ini terbang lebih tinggi, seperti layang-layang.",wire_sum:"Transfer bank internasional (SWIFT)",wire_bank:"Nama bank",wire_acc:"Nomor rekening",wire_name:"Nama pemilik rekening",wire_addr:"Alamat bank",wire_country:"Negara",copy_all:"Salin semua",wire_note:"Mungkin ada biaya bank. Setelah mengirim, kirim DM ke saya ya, supaya saya bisa berterima kasih!",nav_story:"Cerita",nav_help:"Kegiatan",nav_give:"Donasi",
+hero_title:"Hari yang lebih cerah untuk anak-anak di sepanjang perjalanan",
+hero_sub:"Ke mana pun perjalanan membawa saya, saya menemani anak-anak yang sedang menghadapi masa sulit dan membantu mereka belajar, bermain, dan tumbuh di lingkungan yang lebih baik. Saat ini saya berada di Bali.",
+cta:"Dukung anak-anak",story_h:"Siapa yang kami bantu",
+story_p1:"Anak-anak yang saya temui dalam perjalanan, yang keluarganya sedang kesulitan. Di Bali, sebagian besar keluarga yang saya bantu berasal dari Nusa Tenggara Timur (NTT). Mereka pindah untuk mencari nafkah, dan memulai hidup baru membuat mereka sulit memenuhi kebutuhan anak-anak.",
+story_p2:"Saya Ella. Saya bepergian, dan di mana pun saya berada, saya ingin memberi anak-anak lebih: lingkungan yang lebih baik, kegiatan baru, dan orang-orang yang percaya pada mereka. Ikutlah dalam perjalanan ini bersama saya.",
+next:"Berikutnya",
+act_h:"Ikuti keseharian mereka",act_p:"Alih-alih membuat rincian anggaran, saya membagikan setiap kegiatan di Instagram: pelajaran, seni, permainan, dan jalan-jalan. Anda bisa melihat langsung hasil nyata dari dukungan Anda.",act_btn:"Lihat kegiatan kami",
+give_h:"Cara berdonasi",give_p:"Anda bisa berdonasi lewat PayPal, Apple Pay, atau kartu kredit/debit.\nBerapa pun jumlahnya sangat membantu kegiatan terus berjalan.",
+card_h:"Kartu",card_btn:"Donasi sekarang",bank_h:"Transfer bank",bank_name:"Bank",bank_holder:"Nama rekening",bank_no:"Nomor rekening",copy:"Salin",copied:"Tersalin",tbd:"akan ditambahkan",
+promise_h:"Janji kami",promises:["Setiap kegiatan dibagikan di Instagram.","Foto dibagikan dengan izin keluarga, dan kami tidak pernah membagikan nama lengkap atau tempat tinggal anak-anak.","Dukungan Anda digunakan untuk kegiatan dan kebutuhan sehari-hari anak-anak."],
+footer:"Dibuat dengan cinta di perjalanan."},
+fr:{name:"FR",vid_h:"Vidéos d'activités",vid_2:"Maquillage pour enfants",vid_3:"Mousse arc-en-ciel",vid_4:"Découvrir la nature",vid_5:"Apprendre les couleurs en anglais avec de la pâte à modeler",mail_q:"Une question ? Écrivez-moi",other_h:"Autres façons de donner",other_p:"Vous pouvez faire un virement depuis n'importe quel pays, ou m'écrire sur Instagram.",other_btn:"Écrire à @moretravel.ella",about_h:"À propos",about_p:"Bonjour, je suis Ella.\n\nEnfant, j'ai moi aussi vécu dans la rue en demandant de l'argent aux passants. Je pense souvent que sans la gentillesse des gens autour de moi, je n'aurais jamais pu grandir aussi heureuse.\n\nIl y a eu des jours où je devais attendre mes parents dehors pendant des heures, et des jours où je ne pouvais pas recevoir l'éducation que recevaient les autres enfants. C'est pourquoi, plutôt que de longues heures vides, je voulais offrir à ces enfants de petits moments de bonheur, encore et encore.\n\nAujourd'hui, je veux transmettre cette gentillesse. Je suis une voyageuse coréenne, et partout où je vais, je passe du temps avec les enfants que je rencontre.\n\nLittle Kites est né d'un souhait simple : être une petite brise qui aide ces enfants à voler un peu plus haut, comme des cerfs-volants.",wire_sum:"Virement bancaire international (SWIFT)",wire_bank:"Nom de la banque",wire_acc:"Numéro de compte",wire_name:"Titulaire du compte",wire_addr:"Adresse de la banque",wire_country:"Pays",copy_all:"Tout copier",wire_note:"Des frais bancaires peuvent s'appliquer. Après l'envoi, écrivez-moi pour que je puisse vous remercier !",nav_story:"Histoire",nav_help:"Activités",nav_give:"Donner",
+hero_title:"Des jours meilleurs pour les enfants rencontrés en chemin",
+hero_sub:"Partout où mon voyage me mène, je passe du temps avec des enfants qui traversent des moments difficiles et je les aide à apprendre, à jouer et à grandir dans un meilleur environnement. En ce moment, c'est à Bali.",
+cta:"Soutenir les enfants",story_h:"Qui nous aidons",
+story_p1:"Des enfants rencontrés sur la route, dont les familles sont en difficulté. Ici à Bali, la plupart des familles que j'aide viennent des Petites Îles de la Sonde orientales (NTT). Elles sont venues chercher du travail et, en repartant de zéro, il leur reste peu pour répondre aux besoins de chaque enfant.",
+story_p2:"Je m'appelle Ella. Je voyage, et partout où je vais, je veux offrir davantage aux enfants : un meilleur cadre, de nouvelles activités et des adultes qui croient en eux. Rejoignez-moi dans ce voyage.",
+next:"Prochaine étape",
+act_h:"Suivez leur quotidien",act_p:"Plutôt que de publier un budget détaillé, je partage chaque activité sur Instagram : cours, activités artistiques, jeux et sorties. Vous voyez ainsi concrètement ce que votre soutien permet.",act_btn:"Voir nos activités",
+give_h:"Comment donner",give_p:"Vous pouvez donner via PayPal, Apple Pay ou par carte bancaire.\nChaque don, quel qu'en soit le montant, aide à poursuivre les activités.",
+card_h:"Carte",card_btn:"Faire un don",bank_h:"Virement bancaire",bank_name:"Banque",bank_holder:"Titulaire du compte",bank_no:"Numéro de compte",copy:"Copier",copied:"Copié",tbd:"à compléter",
+promise_h:"Notre engagement",promises:["Chaque activité est partagée sur Instagram.","Les photos sont partagées avec l'accord des familles, et nous ne publions jamais le nom complet ni le lieu de vie des enfants.","Votre soutien finance les activités et les besoins quotidiens des enfants."],
+footer:"Fait avec amour, sur la route."},
+ru:{name:"RU",vid_h:"Видео с занятий",vid_2:"Аквагрим",vid_3:"Радужная пена",vid_4:"Знакомство с природой",vid_5:"Учим цвета на английском с пластилином",mail_q:"Есть вопросы? Пишите",other_h:"Другие способы помочь",other_p:"Вы можете сделать банковский перевод из любой страны или написать мне в Instagram.",other_btn:"Написать @moretravel.ella",about_h:"Обо мне",about_p:"Привет, я Элла.\n\nВ детстве я тоже жила на улице и просила у прохожих деньги. Я часто думаю, что без доброты окружающих людей я никогда не смогла бы вырасти такой счастливой.\n\nБыли дни, когда мне приходилось часами ждать родителей на улице, и дни, когда я не могла получить образование, которое получали другие дети. Поэтому вместо долгих пустых часов я хотела дарить этим детям маленькие моменты счастья — снова и снова.\n\nТеперь я хочу передать эту доброту дальше. Я путешественница из Кореи и везде, где бываю, провожу время с детьми, которых встречаю.\n\nLittle Kites начался с простого желания — стать лёгким ветром, который поможет этим детям взлететь чуть выше, как воздушные змеи.",wire_sum:"Международный банковский перевод (SWIFT)",wire_bank:"Банк",wire_acc:"Номер счёта",wire_name:"Получатель",wire_addr:"Адрес банка",wire_country:"Страна",copy_all:"Скопировать всё",wire_note:"Банк может взять комиссию. После перевода напишите мне, чтобы я могла сказать спасибо!",nav_story:"История",nav_help:"Занятия",nav_give:"Поддержать",
+hero_title:"Светлые дни для детей, которых я встречаю в пути",
+hero_sub:"Куда бы ни привело меня путешествие, я провожу время с детьми, которым сейчас трудно, и помогаю им учиться, играть и расти в лучшей среде. Сейчас я на Бали.",
+cta:"Поддержать детей",story_h:"Кому мы помогаем",
+story_p1:"Дети, которых я встречаю в дороге и чьи семьи переживают трудные времена. Здесь, на Бали, большинство семей, которым я помогаю, родом из провинции Восточная Нуса-Тенгара (NTT). Они переехали в поисках работы, а после переезда почти ничего не остаётся на то, что нужно каждому ребёнку.",
+story_p2:"Меня зовут Элла. Я путешествую и везде, где бываю, хочу дать детям больше: лучшую среду, новые занятия и взрослых, которые в них верят. Присоединяйтесь к моему пути.",
+next:"Дальше",
+act_h:"Следите за их днями",act_p:"Вместо фиксированной сметы я показываю каждое занятие в Instagram: уроки, творчество, игры и поездки. Вы видите, что именно стало возможным благодаря вам.",act_btn:"Смотреть наши занятия",
+give_h:"Как помочь",give_p:"Вы можете помочь через PayPal, Apple Pay или кредитной либо дебетовой картой.\nЛюбая сумма помогает занятиям продолжаться.",
+card_h:"Карта",card_btn:"Пожертвовать",bank_h:"Банковский перевод",bank_name:"Банк",bank_holder:"Получатель",bank_no:"Номер счёта",copy:"Копировать",copied:"Скопировано",tbd:"будет добавлено",
+promise_h:"Наше обещание",promises:["Каждое занятие публикуется в Instagram.","Фото публикуются с согласия семей, и мы никогда не раскрываем полные имена детей и место их жительства.","Ваша помощь идёт на занятия и повседневные нужды детей."],
+footer:"Сделано с любовью в пути."},
+zh:{name:"中文",vid_h:"活动视频",vid_2:"脸部彩绘",vid_3:"制作彩虹泡沫",vid_4:"探索大自然",vid_5:"用黏土学习英语颜色",mail_q:"有问题？请发邮件",other_h:"其他捐助方式",other_p:"您可以从世界任何地方银行转账，也可以在 Instagram 上私信我。",other_btn:"私信 @moretravel.ella",about_h:"关于我",about_p:"你好，我是 Ella。\n\n小时候，我也曾在街头向路人乞讨过。我常常想，如果没有身边人的帮助，我不可能像现在这样快乐地长大。\n\n曾经有很多天，我不得不在外面长时间等待父母；也有很多天，我没能接受别的孩子都能得到的教育。所以，与其让这些孩子度过漫长而空荡的时光，我更想常常和他们分享小小的幸福。\n\n现在，我想把这份善意传递下去。我是来自韩国的旅行者，无论走到哪里，都会陪伴途中遇见的孩子们。\n\nLittle Kites 源于一个简单的心愿：成为一阵小小的风，帮助这些孩子像风筝一样飞得更高。",wire_sum:"国际银行转账（SWIFT）",wire_bank:"银行名称",wire_acc:"账号",wire_name:"收款人",wire_addr:"银行地址",wire_country:"国家",copy_all:"全部复制",wire_note:"可能会产生银行手续费。转账后请私信我，让我好好谢谢您！",nav_story:"故事",nav_help:"活动",nav_give:"捐助",
+hero_title:"为旅途中遇见的孩子们带来更明亮的日子",
+hero_sub:"无论旅程带我去到哪里，我都会陪伴正在经历困难的孩子，帮助他们在更好的环境中学习、玩耍和成长。现在，我在巴厘岛。",
+cta:"支持孩子们",story_h:"我们帮助谁",
+story_p1:"我在路上遇见的、家庭生活困难的孩子们。在巴厘岛，我帮助的大多数家庭来自东努沙登加拉省（NTT）。他们为了谋生来到这里；重新开始后，几乎没有余力满足孩子们的基本需要。",
+story_p2:"我是 Ella。我在旅行，无论走到哪里，我都想给孩子们更多：更好的环境、新的活动，以及相信他们的人。欢迎和我一起踏上这段旅程。",
+next:"下一站",
+act_h:"关注孩子们的日常",act_p:"我不列固定预算，而是在 Instagram 上分享每一次活动：课程、美术、游戏和出游。您可以亲眼看到您的支持带来了什么。",act_btn:"查看我们的活动",
+give_h:"如何捐助",give_p:"您可以通过 PayPal、Apple Pay、信用卡或借记卡捐助。\n无论金额多少，都能帮助活动持续下去。\n（如果刷卡不方便，可以在 Instagram 私信我。）",
+card_h:"银行卡",card_btn:"立即捐助",bank_h:"银行转账",bank_name:"银行",bank_holder:"户名",bank_no:"账号",copy:"复制",copied:"已复制",tbd:"待补充",
+promise_h:"我们的承诺",promises:["每一次活动都会在 Instagram 上分享。","照片经家人同意后才会分享，我们绝不公开孩子们的全名或住址。","您的支持将用于孩子们的活动和日常所需。"],
+footer:"在旅途中用爱制作。"}
+};
+T.ko={"name": "한국어", "vid_h": "활동 영상", "vid_2": "페이스 페인팅", "vid_3": "무지개 거품 만들기", "vid_4": "자연 탐험", "vid_5": "점토로 배우는 영어 색깔", "mail_q": "궁금한 점은 메일 주세요", "other_h": "다른 후원 방법", "other_p": "한국에서는 아래 카카오뱅크 계좌로 바로 이체할 수 있고, 해외에서는 SWIFT 정보로 송금할 수 있어요. 인스타그램 DM도 언제든 환영이에요.", "other_btn": "DM @moretravel.ella", "about_h": "About me", "about_p": "안녕하세요, 저는 Ella예요.\n\n저도 어린 시절 길에서 모르는 사람들에게 돈을 구걸하며 지낸 적이 있어요. 주변 사람들의 따뜻한 도움이 없었다면 지금처럼 밝게 자라지 못했을 거라는 생각을 자주 해요.\n\n부모님을 밖에서 오랜 시간 기다려야 했던 날들, 다른 아이들이 받는 교육을 받지 못했던 날들도 있었어요. 그래서 이 아이들에게는 긴 시간의 빈자리보다, 작지만 자주자주 행복을 꼭 나눠주고 싶었어요.\n\n이제는 그 마음을 전달할 때인 것 같아요.\n\nLittle Kites는 이 아이들이 연처럼 조금 더 높이 날 수 있도록 작은 바람이 되어주고 싶다는 마음에서 시작했어요.", "wire_sum": "계좌이체 정보 (국내·해외 SWIFT)", "wire_bank": "은행", "wire_acc": "계좌번호", "wire_name": "예금주", "wire_addr": "은행 주소", "wire_country": "국가", "copy_all": "전체 복사", "wire_note": "해외송금은 은행 수수료가 붙을 수 있어요. 보내신 뒤 DM 주시면 꼭 감사 인사 드릴게요!", "nav_story": "이야기", "nav_help": "활동", "nav_give": "후원", "hero_title": "여정에서 만난 아이들에게 더 밝은 하루를", "hero_sub": "여행하는 곳마다 어려운 시간을 보내는 아이들과 함께하며, 더 나은 환경에서 배우고 놀고 자랄 수 있도록 돕고 있어요.", "cta": "아이들 후원하기", "story_h": "우리가 돕는 아이들", "story_p1": "여행길에서 만난, 가정 형편이 어려운 아이들이에요. 발리에서 제가 돕는 가정은 대부분 동누사틍가라(NTT)에서 왔어요. 일자리를 찾아 이주했고, 새로 시작하는 삶 속에서 아이들에게 필요한 것을 챙기기는 쉽지 않아요.", "story_p2": "저는 Ella예요. 여행하는 곳마다 아이들에게 더 나은 환경, 새로운 활동, 그리고 자신을 믿어주는 어른을 선물하고 싶어요. 이 여정에 함께해 주세요.", "next": "다음 여정", "act_h": "아이들의 하루", "act_p": "정해진 예산표 대신, 모든 활동을 인스타그램에 공유해요. 수업, 미술, 놀이, 나들이까지 후원이 어떻게 쓰이는지 직접 보실 수 있어요.", "act_btn": "활동 보러 가기", "give_h": "후원 방법", "give_p": "PayPal, Apple Pay, 신용카드·체크카드로 후원할 수 있어요.\n어떤 금액이든 아이들의 활동이 이어지는 힘이 돼요.", "card_h": "카드", "card_btn": "후원하기", "bank_h": "계좌이체", "bank_name": "은행", "bank_holder": "예금주", "bank_no": "계좌번호", "copy": "복사", "copied": "복사됨", "tbd": "추가 예정", "promise_h": "우리의 약속", "promises": ["모든 활동을 인스타그램에 공유해요.", "사진은 가족의 동의를 받아 공유하며, 아이들의 실명이나 사는 곳은 절대 공개하지 않아요.", "후원금은 아이들의 활동과 일상에 필요한 곳에 쓰여요."], "footer": "여정 위에서 사랑을 담아 만들었어요."};
+const order=["en","id","fr","ru","zh","ko"];
+const langsEl=document.getElementById('langs');
+langsEl.innerHTML=order.map(k=>`<button type="button" data-l="${k}" lang="${k}">${T[k].name}</button>`).join('');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
+const WIRE=[["wire_bank","KAKAOBANK CORP"],["wire_swift","KAKOKR22XXX"],["wire_acc","3333153959675"],["wire_name","JEONG HYEWON"],["wire_addr","PANGYO TECHONE, FLOOR 11, 131 BUNDANGNAEGOK-RO, BUNDANG-GU, SEONGNAM-SI, GYEONGGI-DO 13529"],["wire_country","SOUTH KOREA"]];
+let cur="en";
+async function copyText(t,btn,label){try{await navigator.clipboard.writeText(t);const o=btn.textContent;btn.textContent=(T[cur]||T.en).copied;setTimeout(()=>{btn.textContent=label()},1500)}catch(e){}}
+function drawWire(d){
+  const dl=document.getElementById('wire');dl.innerHTML='';
+  WIRE.forEach(([k,v])=>{const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd'),b=document.createElement('button');
+    dt.textContent=k==="wire_swift"?"SWIFT / BIC":d[k];dd.textContent=v;b.type="button";b.className="cp";b.textContent=d.copy;
+    b.addEventListener('click',()=>copyText(v,b,()=>(T[cur]||T.en).copy));row.append(dt,dd,b);dl.appendChild(row)});
+}
+document.getElementById('copyAll').addEventListener('click',e=>{const d=T[cur]||T.en;copyText(WIRE.map(([k,v])=>(k==="wire_swift"?"SWIFT / BIC":d[k])+": "+v).join("\n"),e.currentTarget,()=>d.copy_all)});
+const kf=document.querySelector('.kitefly');let vis=true;
+function replayKite(){const rn=document.querySelector('.runners');[kf,rn].forEach(x=>x&&x.classList.add('re'));void kf.offsetWidth;[kf,rn].forEach(x=>x&&x.classList.remove('re'))}
+if(kf&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(()=>{if(vis&&!document.hidden)replayKite()},5000);
+if(kf&&'IntersectionObserver' in window){let seen=false;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&seen)replayKite();vis=e.isIntersecting;if(!e.isIntersecting)seen=true})},{threshold:.6});io.observe(document.getElementById('give'))}
+{const cards=[...document.querySelectorAll('.card')];
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});cards.forEach(c=>io.observe(c))}else cards.forEach(c=>c.classList.add('in'));
+setTimeout(()=>cards.forEach(c=>c.classList.add('in')),2500);
+document.querySelectorAll('.btn,.copyall').forEach((b,i)=>b.style.setProperty('--d',(i*0.7%3.4).toFixed(1)+'s'));}
+function set(l){
+  const d=T[l]||T.en;cur=l;drawWire(d);
+  document.documentElement.lang=l==="zh"?"zh-Hans":l;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=d[el.dataset.t];if(typeof v==="string")el.textContent=v});
+  const ul=document.getElementById('promises');ul.innerHTML='';
+  d.promises.forEach(p=>{const li=document.createElement('li');li.textContent=p;ul.appendChild(li)});
+  langsEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('lkb-lang',l)}catch(e){}
+}
+langsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.l)});
+let start="en";
+const h=location.hash.slice(1);
+if(T[h])start=h;
+else{try{const s=localStorage.getItem('lkb-lang');if(T[s])start=s}catch(e){}
+  if(start==="en"){const n=(navigator.language||"").slice(0,2);if(T[n])start=n}}
+set(start);
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(T[k])set(k)});
+}
+</script>
+</body>
+</html>
