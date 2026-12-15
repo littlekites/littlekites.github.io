@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank you · Little Kites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdfaf2,#1e1a16);--card:light-dark(#fffdf8,#29241f);--ink:light-dark(#3b302a,#f4ede2);--soft:light-dark(#7a6c62,#c8bcae);--line:light-dark(#eee5d6,#3a332c);--accent:light-dark(#93704f,#d9b896);--on:light-dark(#fff,#1e1a16);--tint:light-dark(#f4eadc,#352e27)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center}
+.langs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:14px 16px}
+.langs button{font:700 13px Manrope,system-ui,sans-serif;padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--soft);cursor:pointer}
+.langs button.on{background:var(--accent);border-color:var(--accent);color:var(--on)}
+main{width:min(460px,100% - 32px);margin:8px auto 40px;text-align:center}
+.sky{position:relative;height:210px}
+.kite{position:absolute;left:50%;top:8px;width:92px;margin-left:-12px;transform-origin:30% 100%;animation:up 2.4s cubic-bezier(.2,.7,.3,1) both,sway 3.2s ease-in-out 2.4s infinite alternate}
+@keyframes up{from{transform:translate(-120px,120px) rotate(-18deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.kids{position:absolute;left:50%;bottom:0;transform:translateX(-78%)}
+.hop,.hop2{transform-box:fill-box}
+.hop{animation:hop .55s ease-out 2.4s 3}
+.hop2{animation:hop .55s ease-out 2.65s 3}
+@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-8px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px;margin-top:6px}
+h1{font-size:30px;margin:0 0 10px;letter-spacing:-.02em}
+p{margin:0;color:var(--soft);line-height:1.7;white-space:pre-line}
+.note{margin-top:14px;font-size:13px}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.btn{display:block;padding:14px;border-radius:14px;font-weight:800;text-decoration:none;background:var(--accent);color:var(--on)}
+.btn.ghost{background:var(--tint);color:var(--accent)}
+.sign{display:block;margin-top:18px;font-size:13px;color:var(--accent);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="langs" id="langs"></div>
+<main>
+  <div class="sky" aria-hidden="true">
+    <svg class="kite" viewBox="0 0 90 150">
+      <path d="M45 4 L82 46 L45 92 L8 46Z" fill="#ffd166"/>
+      <path d="M45 4 L82 46 L45 46Z M45 46 L8 46 L45 92Z" fill="#ef8a7f"/>
+      <path d="M45 4 L45 92 M8 46 L82 46" stroke="#93704f" stroke-width="2"/>
+      <path d="M45 92 C40 110 52 124 40 148" stroke="#93704f" stroke-width="1.6" fill="none"/>
+      <path d="M44 106 l-7 -4 l0 8Z M44 106 l7 -4 l0 8Z" fill="#8cc0a8"/>
+      <path d="M44 126 l-7 -4 l0 8Z M44 126 l7 -4 l0 8Z" fill="#4a8fd6"/>
+    </svg>
+    <svg class="kids" width="96" height="60" viewBox="0 0 96 60">
+      <g transform="translate(22 58)"><g class="hop2"><path d="M-2 -10 L-2 0 M2 -10 L2 0" stroke="#7a5a44" stroke-width="3" stroke-linecap="round"/><path d="M-6 -24 Q0 -27 6 -24 L7 -9 L-7 -9Z" fill="#8cc0a8"/><path d="M-4 -21 L-10 -30 M4 -21 L10 -30" stroke="#a0704f" stroke-width="2.6" stroke-linecap="round"/><circle cy="-31" r="5.5" fill="#a0704f"/><path d="M-5.5 -31.5 Q-5 -37.5 0.5 -37 Q6 -36.5 5.6 -32 Q2 -34.5 -2 -33.5Z" fill="#3b302a"/></g></g>
+      <g transform="translate(60 58)"><g class="hop"><path d="M-2 -10 L-2 0 M2 -10 L2 0" stroke="#7a5a44" stroke-width="3" stroke-linecap="round"/><path d="M-6 -24 Q0 -27 6 -24 L7 -9 L-7 -9Z" fill="#ef8a7f"/><path d="M-4 -21 L-8 -12 M4 -21 L12 -34" stroke="#a0704f" stroke-width="2.6" stroke-linecap="round"/><circle cy="-31" r="5.5" fill="#a0704f"/><path d="M-5.5 -31.5 Q-5 -37.5 0.5 -37 Q6 -36.5 5.6 -32 Q2 -34.5 -2 -33.5Z" fill="#3b302a"/></g></g>
+    </svg>
+  </div>
+  <section class="card">
+    <h1 data-t="h">Thank you!</h1>
+    <p data-t="p"></p>
+    <p class="note" data-t="note"></p>
+    <div class="btns">
+      <a class="btn" href="index.html" data-t="back">Back to Little Kites</a>
+      <a class="btn ghost" href="https://www.instagram.com/moretravel.ella/" target="_blank" rel="noopener" data-t="ig">See the children's days on Instagram</a>
+    </div>
+    <b class="sign">— Ella, @moretravel.ella</b>
+  </section>
+</main>
+<script>
+const T={
+en:{name:"EN",h:"Thank you!",p:"Your kindness just helped these children fly a little higher.\nEvery gift turns into art supplies, snacks, outings and small moments of happiness.",note:"PayPal will send your receipt by email.",back:"Back to Little Kites",ig:"See the children's days on Instagram"},
+id:{name:"ID",h:"Terima kasih!",p:"Kebaikan Anda baru saja membantu anak-anak ini terbang sedikit lebih tinggi.\nSetiap donasi menjadi alat gambar, camilan, jalan-jalan, dan momen kecil yang membahagiakan.",note:"PayPal akan mengirimkan tanda terima ke email Anda.",back:"Kembali ke Little Kites",ig:"Lihat keseharian anak-anak di Instagram"},
+fr:{name:"FR",h:"Merci !",p:"Votre générosité vient d'aider ces enfants à voler un peu plus haut.\nChaque don devient du matériel d'art, des goûters, des sorties et de petits moments de bonheur.",note:"PayPal vous enverra votre reçu par e-mail.",back:"Retour à Little Kites",ig:"Voir le quotidien des enfants sur Instagram"},
+ru:{name:"RU",h:"Спасибо!",p:"Ваша доброта только что помогла этим детям взлететь чуть выше.\nКаждое пожертвование превращается в материалы для творчества, перекусы, прогулки и маленькие моменты счастья.",note:"PayPal пришлёт квитанцию на вашу почту.",back:"Вернуться на Little Kites",ig:"Будни детей в Instagram"},
+zh:{name:"中文",h:"谢谢您！",p:"您的善意刚刚帮助这些孩子飞得更高一点。\n每一份捐助都会变成画画用品、点心、外出活动和小小的幸福时光。",note:"PayPal 会通过电子邮件发送您的收据。",back:"返回 Little Kites",ig:"在 Instagram 上看看孩子们的日常"},
+ko:{name:"한국어",h:"고마워요!",p:"따뜻한 마음 덕분에 아이들이 조금 더 높이 날 수 있게 됐어요.\n보내 주신 후원은 그림 도구, 간식, 나들이, 그리고 작은 행복의 순간이 돼요.",note:"PayPal에서 영수증을 메일로 보내 드려요.",back:"Little Kites로 돌아가기",ig:"인스타그램에서 아이들의 하루 보기"}
+};
+const order=["en","id","fr","ru","zh","ko"];
+let saved=null;try{saved=localStorage.getItem('lkb-lang')}catch(e){}
+let nav=(navigator.language||"").slice(0,2);
+let cur=T[saved]?saved:(T[nav]?nav:"en");
+const box=document.getElementById('langs');
+function set(l){cur=l;try{localStorage.setItem('lkb-lang',l)}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(typeof v==="string")el.textContent=v});
+  box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));}
+order.forEach(l=>{const b=document.createElement('button');b.textContent=T[l].name;b.dataset.l=l;b.onclick=()=>set(l);box.appendChild(b)});
+set(cur);
+</script>
+</body>
+</html>
