@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas cards · Little Kites</title>
+<meta name="description" content="Write a free Christmas card to the children of Little Kites in Bali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdfaf2,#1e1a16);--card:light-dark(#fffdf8,#29241f);--ink:light-dark(#3b302a,#f4ede2);--soft:light-dark(#7a6c62,#c8bcae);--line:light-dark(#eee5d6,#3a332c);--accent:light-dark(#93704f,#d9b896);--on:light-dark(#fff,#1e1a16);--tint:light-dark(#f4eadc,#352e27);--red:#c8553d;--green:#4f8a6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[lang=ko] body{word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.col{max-width:560px;margin:0 auto;padding:0 16px 48px}
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 -16px 24px;padding:12px 16px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar button{font:inherit;font-size:13px;font-weight:700;min-height:36px;min-width:44px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--soft);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+header{text-align:center;margin-bottom:22px}
+header h1{margin:0 0 8px;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+header p{margin:0 auto;max-width:32em;color:var(--soft);font-size:15px}
+.free{display:inline-block;margin-bottom:10px;padding:4px 12px;border-radius:99px;background:var(--tint);color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.04em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.step{margin:0 0 12px;font-size:15px;font-weight:800}
+.designs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.designs label{position:relative;display:block;cursor:pointer;border-radius:14px;border:2px solid var(--line);overflow:hidden;background:var(--tint)}
+.designs input{position:absolute;opacity:0;pointer-events:none}
+.designs svg{display:block;width:100%;height:auto}
+.designs span{display:block;padding:6px 8px;font-size:12px;font-weight:700;text-align:center}
+.designs label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.designs label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.designs label:has(input:checked)::after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on);font-size:13px;font-weight:800}
+.field{display:block;margin-bottom:12px}
+.field b{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.field input,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.field textarea{min-height:130px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+.count{display:block;text-align:right;font-size:12px;color:var(--soft);margin-top:2px}
+.tip{font-size:13px;color:var(--soft);margin:0 0 4px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* the card preview */
+.preview{border-radius:18px;overflow:hidden;background:#fffaf0;color:#3b302a;border:1px solid var(--line);box-shadow:0 8px 24px rgba(59,48,42,.12)}
+.preview svg{display:block;width:100%;height:auto}
+.note{padding:16px 20px 20px;font-family:Caveat,"Apple SD Gothic Neo","Noto Sans KR","PingFang SC",cursive;font-size:22px;line-height:1.35}
+html[lang=ko] .note,html[lang=zh-Hans] .note{font-family:"Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Noto Sans SC",sans-serif;font-size:17px}
+.note p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note .dear{margin-bottom:6px;color:#93704f}
+.note .from{margin-top:10px;text-align:right;color:#93704f}
+.note .empty{color:#b5a596}
+
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;background:var(--accent);color:var(--on);font:inherit;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:var(--tint);color:var(--accent)}
+.status{margin:10px 0 0;font-size:14px;font-weight:700;text-align:center}
+.status.err{color:var(--red)}
+.done{text-align:center}
+.done h2{margin:12px 0 6px;font-size:22px;font-weight:800}
+.done p{margin:0 0 4px;color:var(--soft)}
+[hidden]{display:none!important}
+.snow{animation:fall 6s linear infinite}
+@keyframes fall{from{transform:translateY(-10px)}to{transform:translateY(10px)}}
+.tw{animation:tw 2s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.3}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.tw,.snow{animation:none}}
+</style>
+</head>
+<body>
+<div class="col">
+  <div class="bar" id="langs" role="group" aria-label="Language"></div>
+
+  <header>
+    <span class="free" data-t="free">FREE</span>
+    <h1 data-t="h">Write a Christmas card to the children</h1>
+    <p data-t="sub">Any words of hope, or anything you'd like to tell the children, are welcome. Please share!</p>
+  </header>
+
+  <form id="form" novalidate>
+    <section class="box">
+      <h2 class="step" data-t="s1">1. Choose a card</h2>
+      <div class="designs" id="designs"></div>
+    </section>
+
+    <section class="box">
+      <h2 class="step" data-t="s2">2. Write your message</h2>
+      <p class="tip" data-t="tip">Dreams, courage, laughter… leave a few words they'll remember.</p>
+      <label class="field"><b data-t="msg">Message</b>
+        <textarea id="message" name="message" maxlength="300" required></textarea>
+        <span class="count" id="count">0 / 300</span>
+      </label>
+      <div class="row2">
+        <label class="field"><b data-t="name">Your first name (optional)</b><input id="name" name="name" maxlength="40" autocomplete="given-name"></label>
+        <label class="field"><b data-t="from">Where are you from? (optional)</b><input id="country" name="country" maxlength="40" autocomplete="country-name"></label>
+      </div>
+      <input class="hp" type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </section>
+
+    <section class="box">
+      <h2 class="step" data-t="s3">3. Your card</h2>
+      <div class="preview" id="preview">
+        <div id="pvArt"></div>
+        <div class="note">
+          <p class="dear" data-t="dear">Dear children,</p>
+          <p id="pvMsg" class="empty"></p>
+          <p class="from" id="pvFrom"></p>
+        </div>
+      </div>
+      <button class="btn" type="submit" id="send" data-t="send">Send my card</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+  </form>
+
+  <section class="box done" id="done" hidden>
+    <div class="preview" id="doneCard"></div>
+    <h2 data-t="ok_h">Your card is on its way!</h2>
+    <p data-t="ok_p">Thank you. Ella will share it with the children this Christmas.</p>
+    <button class="btn" type="button" id="again" data-t="again">Write another card</button>
+  </section>
+
+  <a class="btn ghost" href="./" id="back" data-t="back">Back to Little Kites</a>
+</div>
+
+<script>
+{
+/* Paste the Web3Forms access key here (it is safe to be public). */
+const ACCESS_KEY = "6800677a-2af1-4dba-af56-efd402aa8253";
+
+const ART = {
+starkite:`<svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="#1f3b57"/><g fill="#fff"><circle class="tw" cx="30" cy="30" r="1.6"/><circle class="tw" cx="80" cy="18" r="1.2" style="animation-delay:.6s"/><circle class="tw" cx="250" cy="40" r="1.6" style="animation-delay:1s"/><circle class="tw" cx="200" cy="20" r="1.2" style="animation-delay:.3s"/><circle class="tw" cx="270" cy="110" r="1.4" style="animation-delay:1.4s"/><circle class="tw" cx="40" cy="120" r="1.2" style="animation-delay:.9s"/></g><path d="M150 14 l5 12 13 1 -10 8 3 13 -11 -7 -11 7 3 -13 -10 -8 13 -1z" fill="#ffd166"/><g transform="translate(118 58) scale(.75)"><path d="M44 2 L72 32 L44 64 L16 32Z" fill="#ef8a7f"/><path d="M44 2 L72 32 L44 32Z" fill="#c8553d"/><path d="M44 32 L16 32 L44 64Z" fill="#c8553d"/><path d="M44 2V64M16 32H72" stroke="#fff" stroke-width="1.6"/><path d="M30 6 Q44 -14 58 6 Z" fill="#c8553d"/><path d="M28 6 H60" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="-8" r="5" fill="#fff"/><path d="M44 64 C38 74 50 80 44 90 C38 100 50 106 44 116" fill="none" stroke="#ffd166" stroke-width="2"/><path d="M38 78 l6 4 6-4-6-2zM38 100 l6 4 6-4-6-2z" fill="#4f8a6b"/></g><path d="M0 160 Q75 145 150 158 T300 154 V180 H0Z" fill="#2c5170"/></svg>`,
+kitetree:`<svg viewBox="0 0 300 180" aria-hidden="true"><defs><linearGradient id="ktsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f0"/><stop offset="1" stop-color="#fdf3e1"/></linearGradient></defs><rect width="300" height="180" fill="url(#ktsky)"/><g fill="#fff" opacity=".9"><ellipse cx="96" cy="30" rx="16" ry="5"/><ellipse cx="206" cy="40" rx="14" ry="5"/></g><g fill="#ffd166"><path class="tw" d="M100 56 l2 5 5 .5 -4 3 1 5 -4 -3 -4 3 1 -5 -4 -3 5 -.5z"/><path class="tw" style="animation-delay:.8s" d="M210 70 l1.6 4 4 .4 -3 2.4 1 4 -3.6 -2.4 -3.6 2.4 1 -4 -3 -2.4 4 -.4z"/></g><path d="M0 150 Q75 140 150 148 T300 146 V180 H0Z" fill="#9fcf9a"/><path d="M0 160 Q90 152 180 160 T300 158 V180 H0Z" fill="#8cc0a8"/><path d="M58.5 106 C66 84 40 64 46.5 38.9" fill="none" stroke="#b89f84" stroke-width="1" stroke-dasharray="2.4 2.4"/><path d="M241.5 106 C234 86 258 68 252.5 44.9" fill="none" stroke="#b89f84" stroke-width="1" stroke-dasharray="2.4 2.4"/><g transform="translate(28 12) scale(.42)"><path d="M44 2 L72 32 L44 64 L16 32Z" fill="#ffd166"/><path d="M44 2 L72 32 L44 32Z" fill="#ef8a7f"/><path d="M44 32 L16 32 L44 64Z" fill="#ef8a7f"/><path d="M44 2V64M16 32H72" stroke="#fff" stroke-width="2"/><path d="M44 64 C38 74 50 80 44 90 C38 100 50 106 44 116" fill="none" stroke="#93704f" stroke-width="2.4"/><path d="M39 78 l5 4 5-4-5-2zM39 100 l5 4 5-4-5-2z" fill="#4f8a6b"/></g><g transform="translate(234 18) scale(.42)"><path d="M44 2 L72 32 L44 64 L16 32Z" fill="#8fc0e8"/><path d="M44 2 L72 32 L44 32Z" fill="#c8553d"/><path d="M44 32 L16 32 L44 64Z" fill="#c8553d"/><path d="M44 2V64M16 32H72" stroke="#fff" stroke-width="2"/><path d="M44 64 C38 74 50 80 44 90 C38 100 50 106 44 116" fill="none" stroke="#93704f" stroke-width="2.4"/><path d="M39 78 l5 4 5-4-5-2zM39 100 l5 4 5-4-5-2z" fill="#4f8a6b"/></g><rect x="143" y="138" width="14" height="12" fill="#8a5a3c"/><path d="M150 26 L204 140 H96Z" fill="#4f8a6b"/><path d="M150 26 L186 102 H114Z" fill="#5c9a6e"/><path d="M150 14 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z" fill="#ffd166"/><path d="M128 74 l6 -7 6 7 -6 7z" fill="#ef8a7f"/><path d="M160 94 l6 -7 6 7 -6 7z" fill="#ffd166"/><path d="M118 120 l6 -7 6 7 -6 7z" fill="#8fc0e8"/><path d="M174 122 l6 -7 6 7 -6 7z" fill="#ef8a7f"/><path d="M146 56 l4 -5 4 5 -4 5z" fill="#8fc0e8"/><g fill="#fff"><circle class="tw" cx="140" cy="92" r="2"/><circle class="tw" cx="164" cy="68" r="2" style="animation-delay:.5s"/><circle class="tw" cx="150" cy="116" r="2" style="animation-delay:1s"/><circle class="tw" cx="132" cy="134" r="2" style="animation-delay:.7s"/><circle class="tw" cx="186" cy="132" r="2" style="animation-delay:1.3s"/></g><rect x="104" y="140" width="18" height="12" rx="2" fill="#c8553d"/><path d="M113 140 V152 M104 146 H122" stroke="#ffd166" stroke-width="2.4"/><rect x="178" y="138" width="20" height="14" rx="2" fill="#8fc0e8"/><path d="M188 138 V152 M178 145 H198" stroke="#fff" stroke-width="2.4"/><g transform="translate(30 100) scale(1.5)"><path d="M10 24 L10 33 M12 24 L12 33" stroke="#7a5a44" stroke-width="2.4" stroke-linecap="round"/><path d="M9 13 L7 20" stroke="#a0704f" stroke-width="2.2" stroke-linecap="round"/><path d="M7 12 Q11 10 15 12 L16 25 L6 25Z" fill="#ef8a7f"/><path d="M13 13 L19 4" stroke="#a0704f" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="7" r="4.3" fill="#a0704f"/><path d="M6.6 6.6 Q7.5 2 11.5 2.4 Q15.6 2.8 15.4 6.2 Q12.5 4.6 9.5 5.6Z" fill="#3b302a"/><circle cx="13.4" cy="6.9" r=".6" fill="#3b302a"/><path d="M11.6 9 Q13.2 10.8 14.6 8.8" fill="none" stroke="#3b302a" stroke-width=".7" stroke-linecap="round"/><path d="M7.5 4 Q11 -3 15 3.5Z" fill="#c8553d"/><path d="M7 4 H15.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="11.5" cy="-1.5" r="1.4" fill="#fff"/></g><g transform="translate(270 100) scale(-1.5 1.5)"><path d="M10 24 L10 33 M12 24 L12 33" stroke="#7a5a44" stroke-width="2.4" stroke-linecap="round"/><path d="M9 13 L7 20" stroke="#a0704f" stroke-width="2.2" stroke-linecap="round"/><path d="M7 12 Q11 10 15 12 L16 25 L6 25Z" fill="#4f8a6b"/><path d="M13 13 L19 4" stroke="#a0704f" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="7" r="4.3" fill="#a0704f"/><path d="M6.6 6.6 Q7.5 2 11.5 2.4 Q15.6 2.8 15.4 6.2 Q12.5 4.6 9.5 5.6Z" fill="#3b302a"/><circle cx="13.4" cy="6.9" r=".6" fill="#3b302a"/><path d="M11.6 9 Q13.2 10.8 14.6 8.8" fill="none" stroke="#3b302a" stroke-width=".7" stroke-linecap="round"/><path d="M7.5 4 Q11 -3 15 3.5Z" fill="#c8553d"/><path d="M7 4 H15.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="11.5" cy="-1.5" r="1.4" fill="#fff"/></g></svg>`,
+terrace:`<svg viewBox="0 0 300 180" aria-hidden="true"><defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9b0"/><stop offset="1" stop-color="#fff1dc"/></linearGradient></defs><rect width="300" height="180" fill="url(#bsky)"/><circle cx="62" cy="54" r="20" fill="#ffc46b" opacity=".85"/><path d="M0 88 Q50 70 110 84 T220 78 T300 82 V180 H0Z" fill="#a9cf8e"/><path d="M0 104 Q60 90 130 102 T260 96 T300 100 V180 H0Z" fill="#8fc07a"/><path d="M0 122 Q70 110 150 120 T300 116 V180 H0Z" fill="#79b06a"/><path d="M0 142 Q80 132 160 140 T300 136 V180 H0Z" fill="#5f9a57"/><path d="M0 104 Q60 90 130 102 T260 96 T300 100" fill="none" stroke="#c7e3b0" stroke-width="1.4"/><path d="M0 122 Q70 110 150 120 T300 116" fill="none" stroke="#b5d99a" stroke-width="1.4"/><path d="M0 142 Q80 132 160 140 T300 136" fill="none" stroke="#a3cf88" stroke-width="1.4"/><path d="M254 118 Q250 88 262 60" stroke="#8a5a3c" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#4f8a6b"><path d="M262 60 Q242 52 230 64 Q248 58 262 60Z"/><path d="M262 60 Q282 50 296 60 Q278 58 262 60Z"/><path d="M262 60 Q250 42 236 44 Q252 50 262 60Z"/><path d="M262 60 Q276 40 292 42 Q274 48 262 60Z"/></g><path d="M107 116 C125 92 150 66 174 43" fill="none" stroke="#93704f" stroke-width=".9" stroke-dasharray="2.4 2.4"/><g transform="translate(146 22) rotate(-10) scale(.8)"><path d="M0 20 Q30 0 66 12 L98 -2 L90 20 L98 42 L66 28 Q30 40 0 20Z" fill="#c8553d"/><path d="M18 12 Q22 20 18 28 M34 8 Q39 20 34 32 M50 9 Q55 20 50 31" stroke="#fffaf0" stroke-width="3" fill="none"/><path d="M66 12 L66 28" stroke="#3b302a" stroke-width="2"/><circle cx="9" cy="18" r="4" fill="#fffaf0"/><circle cx="9" cy="18" r="2" fill="#3b302a"/><path d="M-2 12 Q4 -8 16 6Z" fill="#c8553d" stroke="#fffaf0" stroke-width=".8"/><path d="M-4 12 Q6 4 17 7" stroke="#fffaf0" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="1" cy="-3" r="2.6" fill="#fffaf0"/><path d="M98 -2 Q110 -8 118 0 M98 42 Q110 48 118 40" stroke="#ffd166" stroke-width="2" fill="none"/></g><g transform="translate(86 112) scale(1.1)"><path d="M10 24 L10 33 M12 24 L12 33" stroke="#7a5a44" stroke-width="2.4" stroke-linecap="round"/><path d="M9 13 L7 20" stroke="#a0704f" stroke-width="2.2" stroke-linecap="round"/><path d="M7 12 Q11 10 15 12 L16 25 L6 25Z" fill="#ffd166"/><path d="M13 13 L19 4" stroke="#a0704f" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="7" r="4.3" fill="#a0704f"/><path d="M6.6 6.6 Q7.5 2 11.5 2.4 Q15.6 2.8 15.4 6.2 Q12.5 4.6 9.5 5.6Z" fill="#3b302a"/><path d="M7.5 4 Q11 -3 15 3.5Z" fill="#c8553d"/><path d="M7 4 H15.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="11.5" cy="-1.5" r="1.4" fill="#fff"/></g><g transform="translate(20 20) scale(1.1)"><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(288)"/><circle r="3.2" fill="#ffd166"/></g><g transform="translate(40 8) scale(0.8)"><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(288)"/><circle r="3.2" fill="#ffd166"/></g><g transform="translate(10 44) scale(0.75)"><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(288)"/><circle r="3.2" fill="#ffd166"/></g><g transform="translate(282 164) scale(1.1)"><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(288)"/><circle r="3.2" fill="#ffd166"/></g><g transform="translate(262 172) scale(0.8)"><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7.5" fill="#fffaf0" transform="rotate(288)"/><circle r="3.2" fill="#ffd166"/></g><text x="150" y="168" text-anchor="middle" font-family="Caveat, cursive" font-size="22" font-weight="600" fill="#fffaf0">Selamat Natal</text></svg>`,
+gifts:`<svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="#f4e3e0"/><g class="snow" fill="#fff"><circle cx="30" cy="30" r="3"/><circle cx="90" cy="16" r="2.5"/><circle cx="150" cy="40" r="3"/><circle cx="210" cy="20" r="2.5"/><circle cx="270" cy="36" r="3"/><circle cx="60" cy="70" r="2"/><circle cx="240" cy="74" r="2"/></g><rect y="150" width="300" height="30" fill="#e8cfc9"/><rect x="60" y="96" width="70" height="56" rx="4" fill="#c8553d"/><rect x="54" y="86" width="82" height="16" rx="3" fill="#d96a52"/><path d="M95 86 V152" stroke="#ffd166" stroke-width="7"/><path d="M95 86 Q78 64 72 80 Q80 88 95 86 Q112 64 118 80 Q110 88 95 86" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/><rect x="150" y="110" width="56" height="42" rx="4" fill="#4f8a6b"/><rect x="146" y="102" width="64" height="12" rx="3" fill="#5c9a6e"/><path d="M178 102 V152" stroke="#fff" stroke-width="6"/><path d="M178 102 Q166 86 160 98 Q166 104 178 102 Q190 86 196 98 Q190 104 178 102" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="216" y="124" width="40" height="28" rx="3" fill="#8fc0e8"/><path d="M236 124 V152 M216 138 H256" stroke="#ef8a7f" stroke-width="5"/><g transform="translate(36 108) scale(.35)"><path d="M44 2 L72 32 L44 64 L16 32Z" fill="#ffd166"/><path d="M44 2 L72 32 L44 32Z" fill="#ef8a7f"/><path d="M44 32 L16 32 L44 64Z" fill="#ef8a7f"/><path d="M44 64 C38 74 50 80 44 90 C38 100 50 106 44 116" fill="none" stroke="#93704f" stroke-width="3"/></g></svg>`
+};
+const ORDER=["kitetree","terrace","starkite","gifts"];
+
+const T={
+en:{lang:"EN",c_terrace:"Bali rice fields",free:"FREE",h:"Write a Christmas card to the children",sub:"Any words of hope, or anything you'd like to tell the children, are welcome. Please share!",s1:"1. Choose a card",s2:"2. Write your message",s3:"3. Your card",tip:"Dreams, courage, laughter… leave a few words they'll remember.",msg:"Message",name:"Your first name (optional)",from:"Where are you from? (optional)",ph:"Merry Christmas! I hope you have a happy day full of games and laughter.",dear:"Dear children,",fromLine:"With love,",anon:"a friend",send:"Send my card",sending:"Sending…",need:"Please write a message first.",err:"Sorry, the card couldn't be sent. Please try again, or DM @moretravel.ella.",notset:"Card sending isn't switched on yet. Please try again soon.",ok_h:"Your card is on its way!",ok_p:"Thank you. Ella will share it with the children this Christmas.",again:"Write another card",back:"Back to Little Kites",c_starkite:"Starry kite",c_kitetree:"Kite tree",c_gifts:"Gifts"},
+id:{lang:"ID",c_terrace:"Sawah Bali",free:"GRATIS",h:"Tulis kartu Natal untuk anak-anak",sub:"Kata-kata penuh harapan atau apa pun yang ingin kamu sampaikan kepada anak-anak, semuanya boleh. Yuk, bagikan!",s1:"1. Pilih kartu",s2:"2. Tulis pesanmu",s3:"3. Kartumu",tip:"Mimpi, keberanian, tawa… tinggalkan beberapa kata yang akan mereka ingat.",msg:"Pesan",name:"Nama depanmu (opsional)",from:"Dari mana asalmu? (opsional)",ph:"Selamat Natal! Semoga harimu penuh permainan dan tawa.",dear:"Untuk anak-anak tersayang,",fromLine:"Dengan cinta,",anon:"seorang teman",send:"Kirim kartuku",sending:"Mengirim…",need:"Tulis pesan dulu, ya.",err:"Maaf, kartu tidak terkirim. Coba lagi, atau kirim DM ke @moretravel.ella.",notset:"Pengiriman kartu belum aktif. Coba lagi nanti.",ok_h:"Kartumu sedang dalam perjalanan!",ok_p:"Terima kasih. Ella akan membagikannya kepada anak-anak Natal ini.",again:"Tulis kartu lagi",back:"Kembali ke Little Kites",c_starkite:"Layang-layang berbintang",c_kitetree:"Pohon layang-layang",c_gifts:"Hadiah"},
+fr:{lang:"FR",c_terrace:"Rizières de Bali",free:"GRATUIT",h:"Écrivez une carte de Noël aux enfants",sub:"Un mot d'espoir ou tout ce que vous aimeriez dire aux enfants : tout est le bienvenu. Partagez-le !",s1:"1. Choisissez une carte",s2:"2. Écrivez votre message",s3:"3. Votre carte",tip:"Rêves, courage, rires… laissez quelques mots dont ils se souviendront.",msg:"Message",name:"Votre prénom (facultatif)",from:"D'où venez-vous ? (facultatif)",ph:"Joyeux Noël ! Je vous souhaite une journée pleine de jeux et de rires.",dear:"Chers enfants,",fromLine:"Avec tendresse,",anon:"un ami",send:"Envoyer ma carte",sending:"Envoi…",need:"Écrivez d'abord un message.",err:"Désolé, la carte n'a pas pu être envoyée. Réessayez ou écrivez à @moretravel.ella.",notset:"L'envoi de cartes n'est pas encore activé. Réessayez bientôt.",ok_h:"Votre carte est en route !",ok_p:"Merci. Ella la partagera avec les enfants à Noël.",again:"Écrire une autre carte",back:"Retour à Little Kites",c_starkite:"Cerf-volant étoilé",c_kitetree:"Sapin aux cerfs-volants",c_gifts:"Cadeaux"},
+ru:{lang:"RU",c_terrace:"Рисовые поля Бали",free:"БЕСПЛАТНО",h:"Напишите детям рождественскую открытку",sub:"Слова надежды или всё, что хочется сказать детям, — всему будем рады. Поделитесь!",s1:"1. Выберите открытку",s2:"2. Напишите пожелание",s3:"3. Ваша открытка",tip:"Мечты, смелость, смех… оставьте несколько слов, которые они запомнят.",msg:"Пожелание",name:"Ваше имя (необязательно)",from:"Откуда вы? (необязательно)",ph:"С Рождеством! Пусть ваш день будет полон игр и смеха.",dear:"Дорогие дети,",fromLine:"С любовью,",anon:"друг",send:"Отправить открытку",sending:"Отправляем…",need:"Сначала напишите пожелание.",err:"Не удалось отправить открытку. Попробуйте ещё раз или напишите @moretravel.ella.",notset:"Отправка открыток ещё не включена. Попробуйте позже.",ok_h:"Ваша открытка уже в пути!",ok_p:"Спасибо. Элла передаст её детям на Рождество.",again:"Написать ещё одну",back:"Вернуться в Little Kites",c_starkite:"Звёздный змей",c_kitetree:"Ёлка со змеями",c_gifts:"Подарки"},
+zh:{lang:"中文",c_terrace:"巴厘岛梯田",free:"免费",h:"给孩子们写一张圣诞卡",sub:"无论是带给孩子们希望的话，还是任何想对他们说的话，都欢迎写下来，和他们分享吧！",s1:"1. 选择卡片",s2:"2. 写下祝福",s3:"3. 你的卡片",tip:"梦想、勇气、欢笑……留下几句他们会记很久的话吧。",msg:"祝福",name:"你的名字（选填）",from:"你来自哪里？（选填）",ph:"圣诞快乐！祝你们度过充满游戏和欢笑的一天。",dear:"亲爱的孩子们：",fromLine:"满怀爱意，",anon:"一位朋友",send:"寄出我的卡片",sending:"正在寄出…",need:"请先写下祝福。",err:"抱歉，卡片没有寄出。请再试一次，或私信 @moretravel.ella。",notset:"寄卡功能尚未开启，请稍后再试。",ok_h:"你的卡片已经出发啦！",ok_p:"谢谢你。Ella 会在圣诞节把它分享给孩子们。",again:"再写一张",back:"返回 Little Kites",c_starkite:"星空风筝",c_kitetree:"风筝圣诞树",c_gifts:"礼物"},
+ko:{lang:"한국어",c_terrace:"발리 논과 연",free:"무료",h:"아이들에게 크리스마스 카드 쓰기",sub:"아이들에게 희망이 되는 말이나 전하고 싶은 마음이 있다면 뭐든 좋아요. 나눠 주세요!",s1:"1. 카드 고르기",s2:"2. 메시지 쓰기",s3:"3. 완성된 카드",tip:"꿈, 용기, 웃음… 아이들이 오래 기억할 한마디를 남겨 주세요.",msg:"메시지",name:"이름 (선택)",from:"어디에서 왔나요? (선택)",ph:"메리 크리스마스! 놀이와 웃음이 가득한 하루 보내길 바라.",dear:"사랑하는 아이들에게,",fromLine:"사랑을 담아,",anon:"친구가",send:"카드 보내기",sending:"보내는 중…",need:"메시지를 먼저 써 주세요.",err:"카드를 보내지 못했어요. 다시 시도하거나 @moretravel.ella로 DM 주세요.",notset:"카드 보내기가 아직 준비 중이에요. 잠시 후 다시 시도해 주세요.",ok_h:"카드가 출발했어요!",ok_p:"고마워요. 이번 크리스마스에 Ella가 아이들에게 꼭 전해 줄게요.",again:"카드 한 장 더 쓰기",back:"Little Kites로 돌아가기",c_starkite:"별빛 연",c_kitetree:"연 트리",c_gifts:"선물"}
+};
+const order=["en","id","fr","ru","zh","ko"];
+let cur="en";
+const $=id=>document.getElementById(id);
+const d=()=>T[cur]||T.en;
+
+const designs=$('designs');
+designs.innerHTML=ORDER.map((k,i)=>`<label><input type="radio" name="card" value="${k}"${i===0?' checked':''}>${ART[k]}<span data-t="c_${k}"></span></label>`).join('');
+
+function chosen(){return (designs.querySelector('input:checked')||{}).value||ORDER[0]}
+function render(){
+  $('pvArt').innerHTML=ART[chosen()];
+  const m=$('message').value.trim();
+  const pm=$('pvMsg');
+  pm.textContent=m||d().ph; pm.className=m?'':'empty';
+  const n=$('name').value.trim(), c=$('country').value.trim();
+  $('pvFrom').textContent=d().fromLine+" "+(n||d().anon)+(c?" ("+c+")":"");
+  $('count').textContent=$('message').value.length+" / 300";
+}
+designs.addEventListener('change',render);
+['message','name','country'].forEach(id=>$(id).addEventListener('input',render));
+
+const bar=$('langs');
+bar.innerHTML=order.map(k=>`<button type="button" data-l="${k}" lang="${k}">${T[k].lang}</button>`).join('');
+function set(l){
+  cur=T[l]?l:"en";
+  document.documentElement.lang=cur==="zh"?"zh-Hans":cur;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=d()[el.dataset.t];if(typeof v==="string")el.textContent=v});
+  $('message').placeholder=d().ph;
+  $('back').href="./#"+cur;
+  bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===cur));
+  try{localStorage.setItem('lkb-lang',cur)}catch(e){}
+  render();
+}
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.l)});
+
+const status=$('status'), send=$('send');
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  status.className='status';status.textContent='';
+  const msg=$('message').value.trim();
+  if(!msg){status.className='status err';status.textContent=d().need;$('message').focus();return}
+  if(ACCESS_KEY==="YOUR_ACCESS_KEY_HERE"){status.className='status err';status.textContent=d().notset;return}
+  send.disabled=true;send.textContent=d().sending;
+  const name=$('name').value.trim(), country=$('country').value.trim(), card=chosen();
+  try{
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({
+      access_key:ACCESS_KEY,
+      subject:"🎄 New Christmas card for the children"+(name?" from "+name:""),
+      from_name:"Little Kites Christmas cards",
+      card:T.en["c_"+card],
+      name:name||"(no name)",
+      country:country||"(not given)",
+      message:msg,
+      language:cur,
+      botcheck:$('botcheck').checked
+    })});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.success) throw new Error(j.message||r.status);
+    $('doneCard').innerHTML=$('preview').innerHTML;
+    $('form').hidden=true;$('done').hidden=false;
+    $('done').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){
+    status.className='status err';status.textContent=d().err;
+  }finally{
+    send.disabled=false;send.textContent=d().send;
+  }
+});
+$('again').addEventListener('click',()=>{
+  $('message').value='';render();
+  $('done').hidden=true;$('form').hidden=false;status.textContent='';
+  $('form').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+let start="en";
+const h=location.hash.slice(1);
+if(T[h])start=h;
+else{try{const s=localStorage.getItem('lkb-lang');if(T[s])start=s}catch(e){}
+  if(start==="en"){const n=(navigator.language||"").slice(0,2);if(T[n])start=n}}
+set(start);
+}
+</script>
+</body>
+</html>
