@@ -60,6 +60,10 @@ html[lang=ko] .note,html[lang=zh-Hans] .note{font-family:"Apple SD Gothic Neo","
 .done{text-align:center}
 .done h2{margin:12px 0 6px;font-size:22px;font-weight:800}
 .done p{margin:0 0 4px;color:var(--soft)}
+.done .note{text-align:left}
+.done .note p{margin:0;color:#3b302a}
+.done .note .dear{margin-bottom:6px;color:#93704f}
+.done .note .from{margin-top:10px;color:#93704f}
 [hidden]{display:none!important}
 .snow{animation:fall 6s linear infinite}
 @keyframes fall{from{transform:translateY(-10px)}to{transform:translateY(10px)}}
@@ -208,7 +212,7 @@ $('form').addEventListener('submit',async e=>{
     })});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.success) throw new Error(j.message||r.status);
-    $('doneCard').innerHTML=$('preview').innerHTML;
+    $('doneCard').innerHTML=$('preview').innerHTML.replace(/(id="|url\(#)(srsky|bsky)/g,"$1d-$2");
     $('form').hidden=true;$('done').hidden=false;
     $('done').scrollIntoView({behavior:'smooth',block:'start'});
   }catch(err){
